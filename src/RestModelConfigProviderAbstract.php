@@ -67,7 +67,9 @@ abstract class RestModelConfigProviderAbstract
      */
     public function getMiddleware(): array
     {
-        return [
+        return [];
+
+        /*return [
             SecurityHeadersMiddleware::class,
             SessionMiddleware::class,
             FlashMessageMiddleware::class,
@@ -80,7 +82,7 @@ abstract class RestModelConfigProviderAbstract
             SessionAuthCustomHeaderMiddleware::class,
             LegacyCurrentUserMiddleware::class,
             ApiRequestExceptionMiddleware::class,
-        ];
+        ];*/
     }
 
     protected function createRoute(
