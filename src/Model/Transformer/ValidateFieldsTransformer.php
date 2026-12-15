@@ -52,8 +52,8 @@ class ValidateFieldsTransformer extends ModelTransformerAbstract
     /**
      * Get a specific validator to be run during validation
      *
-     * @param $validator
-     * @param null $options
+     * @param string|ValidatorInterface $validator
+     * @param array|null $options
      * @return object
      * @throws \Zalt\Loader\Exception\LoadException
      */
