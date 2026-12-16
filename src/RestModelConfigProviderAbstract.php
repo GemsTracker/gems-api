@@ -34,6 +34,7 @@ abstract class RestModelConfigProviderAbstract
     {
         return [
             'routes' => $this->routeGroup([
+                'path' => $this->pathPrefix,
                 'middleware' => $this->getMiddleware(),
             ],
                 $this->getRoutes()
@@ -96,7 +97,7 @@ abstract class RestModelConfigProviderAbstract
             $handler = $middleware;
         }
 
-        $path = $this->pathPrefix . '/' . ltrim($path, '/');
+        //$path = $this->pathPrefix . '/' . ltrim($path, '/');
 
         $route = [
             'name' => $name,
@@ -159,7 +160,8 @@ abstract class RestModelConfigProviderAbstract
         $cleanEndpointName = strtolower(str_replace(['/'], '.', trim($trimmedFullEndpoint, '/')));
 
         if ($privilege === null) {
-            $privilege = "pr.$cleanEndpointName";
+            //$privilege = "pr.$cleanEndpointName";
+            $privilege = "pr.api.$endpoint";
         }
 
         $routeParameters = '/[{' . $idField . ':' . $idRegex . '}]';
@@ -193,12 +195,14 @@ abstract class RestModelConfigProviderAbstract
         $routes = [];
 
         if (!empty($methods)) {
-            $name = "$cleanEndpointName.structure";
+            //$name = "$cleanEndpointName.structure";
+            $name = "api.$endpoint.structure";
             $settings['privilege'] = $privilege . '.structure';
             $settings['privilegeLabel'] = "API: $privilegeLabel -> /structure";
             $routes[$name] = [
                 'name' => $name,
-                'path' => '/' . $trimmedFullEndpoint . '/structure',
+                //'path' => '/' . $trimmedFullEndpoint . '/structure',
+                'path' => '/' . $endpoint . '/structure',
                 'middleware' => $handler,
                 'options' => $settings,
                 'allowed_methods' => ['GET']
@@ -207,14 +211,20 @@ abstract class RestModelConfigProviderAbstract
 
         foreach($methods as $method) {
             $path = match ($method) {
-                'GET' => '/' . $trimmedEndpoint . '['.$routeParameters.']',
-                'POST' => '/' . $trimmedEndpoint,
-                'PATCH', 'PUT', 'DELETE' => '/' . $trimmedEndpoint . $routeParameters,
+                //'GET' => '/' . $trimmedEndpoint . '['.$routeParameters.']',
+                'GET' => '/' . $endpoint . '['.$routeParameters.']',
+                //'POST' => '/' . $trimmedEndpoint,
+                'POST' => '/' . $endpoint,
+                //'PATCH', 'PUT', 'DELETE' => '/' . $trimmedEndpoint . $routeParameters,
+                'PATCH', 'PUT', 'DELETE' => '/' . $endpoint . $routeParameters,
                 default => null,
             };
-            $name = "$cleanEndpointName.$method";
+            //$name = "$cleanEndpointName.$method";
+            $name = "api.$endpoint.$method";
 
-            $settings['privilege'] = "$privilege.$method";
+            //$settings['privilege'] = "$privilege.$method";
+            $settings['privilege'] = "pr.api.api.$endpoint.$method";
+
             $settings['privilegeLabel'] = "API: $privilegeLabel -> $method";
 
             [$methodRoute] = $this->createRoute(
