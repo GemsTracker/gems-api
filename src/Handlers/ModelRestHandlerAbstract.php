@@ -34,9 +34,12 @@ use DateTimeInterface;
 use Zalt\Model\Data\DataReaderInterface;
 use Zalt\Model\Data\DataWriterInterface;
 use Zalt\Model\Data\FullDataInterface;
+use Zalt\Snippets\ModelTextFilterTrait;
 
 abstract class ModelRestHandlerAbstract extends RestHandlerAbstract
 {
+    use ModelTextFilterTrait;
+
     /**
      * @var array List of allowed content types as input for write methods
      */
@@ -396,6 +399,11 @@ abstract class ModelRestHandlerAbstract extends RestHandlerAbstract
         foreach($params as $key=>$value) {
             if (isset($keywords[$key])) {
                 continue;
+            }
+
+            if ($key === 'search') {
+                $searchFilter = $this->getTextFilter($this->model->getMetaModel(), $value);
+                $filters = array_merge($filters, $searchFilter);
             }
 
             if (isset($this->routeOptions['multiOranizationField'], $this->routeOptions['multiOranizationField']['field'])
