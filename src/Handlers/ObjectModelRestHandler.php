@@ -44,8 +44,14 @@ class ObjectModelRestHandler extends ModelRestHandler
     protected function resolveModelGroups(ServerRequestInterface $request, array $options): array
     {
         $method = $request->getMethod();
+
         if ($method !== 'GET') {
-            return array_unique([ModelGroup::API, ...(ModelGroup::ACTION_GROUPS['index'] ?? [])]);
+            return match ($method) {
+                'POST' => [ModelGroup::API, ...ModelGroup::ACTION_GROUPS['create']],
+                'PATCH' => [ModelGroup::API, ...ModelGroup::ACTION_GROUPS['edit']],
+                'DELETE' => [ModelGroup::API, ...ModelGroup::ACTION_GROUPS['delete']],
+                default => [ModelGroup::API],
+            };
         }
 
         $role = $request->getAttribute(ApiAuthenticationMiddleware::CURRENT_USER_ROLE);
