@@ -7,6 +7,15 @@
       "Gems\\Api\\": "src/"
     }
   },
+  "config": {
+    "policy": {
+      "advisories": {
+        "ignore-id": {
+          "GHSA-84qc-g7hh-cwgg": "openspout/openspout (via gemstracker/gemstracker): ..."
+        }
+      }
+    }
+  },
   "require": {
     "php": ">=8.1",
     "gemstracker/gemstracker": "^2.0.20|2.x-dev",
