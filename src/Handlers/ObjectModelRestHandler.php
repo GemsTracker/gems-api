@@ -45,12 +45,14 @@ class ObjectModelRestHandler extends ModelRestHandler
     {
         $method = $request->getMethod();
 
-        return match ($method) {
-            'POST' => [ModelGroup::API, ...ModelGroup::ACTION_GROUPS['create']],
-            'PATCH' => [ModelGroup::API, ...ModelGroup::ACTION_GROUPS['edit']],
-            'DELETE' => [ModelGroup::API, ...ModelGroup::ACTION_GROUPS['delete']],
-            default => [ModelGroup::API],
-        };
+        if ($method !== 'GET') {
+            return match ($method) {
+                'POST' => [ModelGroup::API, ...ModelGroup::ACTION_GROUPS['create']],
+                'PATCH' => [ModelGroup::API, ...ModelGroup::ACTION_GROUPS['edit']],
+                'DELETE' => [ModelGroup::API, ...ModelGroup::ACTION_GROUPS['delete']],
+                default => [ModelGroup::API],
+            };
+        }
 
         $role = $request->getAttribute(ApiAuthenticationMiddleware::CURRENT_USER_ROLE);
         $groups = [];
