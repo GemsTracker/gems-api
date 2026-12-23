@@ -23,7 +23,7 @@ class ApiAuthenticationMiddleware implements MiddlewareInterface
     public const CURRENT_USER_NAME = 'currentUserName';
     public const CURRENT_USER_ORGANIZATION = 'currentUserOrganization';
 
-    public const CURRENT_USER_ROLE = 'user_role';
+    public const CURRENT_USER_ROLE = 'currentUserRole';
 
 
     public const AUTH_TYPE = 'auth-type';
@@ -84,10 +84,11 @@ class ApiAuthenticationMiddleware implements MiddlewareInterface
                 $this->currentUserRepository->setCurrentUserId($userId);
             }
 
-            $role = $request->getAttribute(static::CURRENT_USER_ROLE);
+            $role = $request->getAttribute('user_role');
 
             if ($role !== null) {
                 $this->currentUserRepository->setCurrentUserRole($role);
+                $request = $request->withAttribute(static::CURRENT_USER_ROLE, $role);
             }
 
             return $request;
